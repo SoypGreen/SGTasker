@@ -1,0 +1,6 @@
+@SGTasker.API_HostAddress = http://localhost:5278
+
+GET {{SGTasker.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

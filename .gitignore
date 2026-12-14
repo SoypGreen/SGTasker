@@ -1,0 +1,11 @@
+# .NET 
+bin/
+obj/
+*.user
+
+# Angular/Node
+node_modules
+
+# IDE
+.vs/
+.idea/

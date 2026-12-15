@@ -1,6 +1,6 @@
 using SGTasker.API.Shared.Data;
 
-namespace SGTasker.API.Features.Boards.CreateWorkspace;
+namespace SGTasker.API.Features.Workspaces.CreateWorkspace;
 
 public record CreateWorkspaceRequest(string Name);
 public record CreateWorkspaceResponse(Guid Id, string Name);

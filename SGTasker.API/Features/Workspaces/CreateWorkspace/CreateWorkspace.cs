@@ -10,8 +10,11 @@ public static class CreateWorkspaceEndpoint
     public static void MapCreateWorkspace(this IEndpointRouteBuilder app)
     {
         app.MapPost(
-            "/api/workspace",
-            async (CreateWorkspaceRequest request, AppDbContext db) =>
+            "/api/workspaces",
+            async (
+                CreateWorkspaceRequest request,
+                AppDbContext db,
+                CancellationToken ct) =>
             {
                 if (string.IsNullOrWhiteSpace(request.Name))
                     return Results.BadRequest("Workspace name is required");
@@ -23,7 +26,7 @@ public static class CreateWorkspaceEndpoint
                 };
 
                 db.Workspaces.Add(workspace);
-                await db.SaveChangesAsync();
+                await db.SaveChangesAsync(ct);
 
                 var response = new CreateWorkspaceResponse(
                     workspace.Id,

@@ -3,14 +3,19 @@ using SGTasker.API.Shared.Data;
 namespace SGTasker.API.Features.Workspaces.CreateWorkspace;
 
 public record CreateWorkspaceRequest(string Name);
-public record CreateWorkspaceResponse(Guid Id, string Name);
+
+public record CreateWorkspaceResponse(
+    Guid Id,
+    string Name);
 
 public static class CreateWorkspaceEndpoint
 {
+    private static readonly string _link = "api/workspaces";
+
     public static void MapCreateWorkspace(this IEndpointRouteBuilder app)
     {
         app.MapPost(
-            "/api/workspaces",
+            _link,
             async (
                 CreateWorkspaceRequest request,
                 AppDbContext db,
@@ -32,7 +37,7 @@ public static class CreateWorkspaceEndpoint
                     workspace.Id,
                     workspace.Name);
 
-                return Results.Created($"/api/workspaces/{workspace.Id}", response);
+                return Results.Created($"{_link}/{workspace.Id}", response);
             });
     }
 }

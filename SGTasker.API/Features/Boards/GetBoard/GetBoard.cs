@@ -3,9 +3,23 @@ using SGTasker.API.Shared.Data;
 
 namespace SGTasker.API.Features.Boards.GetBoard;
 
-public record TaskDto(Guid Id, string Title, string? Description, int Order);
-public record ColumnDto(Guid Id, string Title, int Order, List<TaskDto> Tasks);
-public record BoardDto(Guid Id, string Title, Guid WorkspaceId, List<ColumnDto> Columns);
+public record TaskDto(
+    Guid Id,
+    string Title,
+    string? Description,
+    int Order);
+
+public record ColumnDto(
+    Guid Id,
+    string Title,
+    int Order,
+    List<TaskDto> Tasks);
+
+public record BoardDto(
+    Guid Id,
+    string Title,
+    Guid WorkspaceId,
+    List<ColumnDto> Columns);
 
 public static class GetBoardEndpoint
 {
@@ -41,8 +55,8 @@ public static class GetBoardEndpoint
                             )).ToList()
                     )).FirstOrDefaultAsync(ct);
 
-                return board is null 
-                    ? Results.NotFound() 
+                return board is null
+                    ? Results.NotFound()
                     : Results.Ok(board);
             });
     }

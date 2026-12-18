@@ -4,25 +4,33 @@ using SGTasker.API.Shared.Data;
 
 namespace SGTasker.API.Features.Boards.CreateBoard;
 
-public record CreateBoardRequest(string Title, Guid WorkspaceId);
-public record CreateBoardResponse(Guid Id, string Title, Guid WorkspaceId);
+public record CreateBoardRequest(
+    string Title,
+    Guid WorkspaceId);
+
+public record CreateBoardResponse(
+    Guid Id,
+    string Title,
+    Guid WorkspaceId);
 
 public static class CreateBoardEndpoint
 {
+    private static readonly string _link = "api/boards";
+
     public static void MapCreateBoard(this IEndpointRouteBuilder app)
     {
         app.MapPost(
             "api/boards",
             async (
-                CreateBoardRequest requset,
+                CreateBoardRequest request,
                 AppDbContext db,
                 CancellationToken ct) =>
             {
-                if (string.IsNullOrWhiteSpace(requset.Title))
+                if (string.IsNullOrWhiteSpace(request.Title))
                     return Results.BadRequest("Board title is required");
 
                 var workspaceExists = await db.Workspaces.AnyAsync(
-                    w => w.Id == requset.WorkspaceId, ct);
+                    w => w.Id == request.WorkspaceId, ct);
 
                 if (!workspaceExists)
                     return Results.BadRequest("Workspace not found");
@@ -30,8 +38,8 @@ public static class CreateBoardEndpoint
                 var board = new Board
                 {
                     Id = Guid.CreateVersion7(),
-                    Title = requset.Title.Trim(),
-                    WorkspaceId = requset.WorkspaceId
+                    Title = request.Title.Trim(),
+                    WorkspaceId = request.WorkspaceId
                 };
 
                 db.Boards.Add(board);
@@ -55,7 +63,7 @@ public static class CreateBoardEndpoint
                     board.Title,
                     board.WorkspaceId);
 
-                return Results.Created($"api/boards/{board.Id}", response);
+                return Results.Created($"{_link}/{board.Id}", response);
             });
     }
 }

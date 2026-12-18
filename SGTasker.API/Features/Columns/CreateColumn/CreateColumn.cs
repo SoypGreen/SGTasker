@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 using SGTasker.API.Shared.Data;
 
 namespace SGTasker.API.Features.Columns.CreateColumn;

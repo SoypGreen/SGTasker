@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using SGTasker.API.Features.Boards.CreateBoard;
 using SGTasker.API.Features.Boards.GetBoard;
+using SGTasker.API.Features.Columns.CreateColumn;
+using SGTasker.API.Features.Tasks.CreateTask;
 using SGTasker.API.Features.Workspaces.CreateWorkspace;
 using SGTasker.API.Shared.Data;
 
@@ -23,6 +25,8 @@ app.UseHttpsRedirection();
 app.MapCreateWorkspace();
 app.MapCreateBoard();
 app.MapGetBoard();
+app.MapCreateColumn();
+app.MapCreateTask();
 
 app.MapGet("/api/health", () => "ok");
 
